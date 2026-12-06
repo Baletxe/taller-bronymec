@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Bronymec Intelligence</title>
+<meta name="theme-color" content="#070F1F"><meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bronymec"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icono-192.png"><link rel="apple-touch-icon" href="icono-192.png">
+<style>
+:root{--n0:#070F1F;--n1:#0B1A33;--n2:#0F2142;--p:#FF3D5E;--ink:#FFFFFF;--ink2:#B8C7E0;--m:#7CB8E4}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:Manrope,"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--n2),var(--n1) 55%,var(--n0));
+  display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));overflow:hidden;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(70% 55% at 85% 100%,color-mix(in srgb,var(--p) 30%,transparent),transparent 70%);pointer-events:none}
+main{position:relative;width:min(100%,380px);display:grid;justify-items:center;text-align:center;gap:28px;animation:sube .5s cubic-bezier(.2,.8,.2,1) both}
+.logo{width:132px;height:132px;filter:drop-shadow(0 24px 36px rgba(0,0,0,.45))}
+.logo svg{width:100%;height:100%;display:block}
+h1{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+p.sub{margin-top:8px;color:var(--ink2);font-size:15px}
+.caja{width:100%;display:grid;gap:12px}
+button,input{font:inherit;width:100%;min-height:56px;border-radius:18px;font-size:17px}
+button{border:0;cursor:pointer;font-weight:700;letter-spacing:.01em;transition:transform .15s,filter .2s}
+button:active{transform:scale(.98)}
+.prim{background:var(--p);color:var(--ink);box-shadow:0 14px 34px color-mix(in srgb,var(--p) 40%,transparent)}
+.sec{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);font-weight:600}
+input{background:color-mix(in srgb,var(--ink) 6%,transparent);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);color:var(--ink);padding:0 18px;text-align:center;letter-spacing:.2em;outline:none}
+input:focus{border-color:var(--p)}
+.nota{color:var(--ink2);font-size:13px;min-height:18px}
+.nota.mal{color:var(--p)}
+[hidden]{display:none!important}
+@keyframes sube{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){main{animation:none}button{transition:none}}
+</style></head>
+<body><main>
+  <div class="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F2142"/><stop offset=".55" stop-color="#0B1A33"/><stop offset="1" stop-color="#070F1F"/></linearGradient><radialGradient id="g" cx=".85" cy=".95" r=".75"><stop offset="0" stop-color="#FF3D5E" stop-opacity=".34"/><stop offset="1" stop-color="#FF3D5E" stop-opacity="0"/></radialGradient><linearGradient id="e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".22"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity=".04"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".1"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#f)"/><rect width="512" height="512" rx="116" fill="url(#g)"/><rect x="1.5" y="1.5" width="509" height="509" rx="114.5" fill="none" stroke="url(#e)" stroke-width="3"/><g transform="translate(73.8 187.0) scale(1.38)"><path d="M0 0H70C88 0 99 10 99 25C99 36 93 44 84 48C95 52 101 61 101 74C101 90 89 100 70 100H0Z M26 20V40H64C70 40 74 36 74 30C74 24 70 20 64 20Z M26 59V80H66C72 80 76 76 76 69.5C76 63 72 59 66 59Z" fill="#FFFFFF" fill-rule="evenodd"/><path d="M112 100V0H144L171 58L198 0H230V100H205V42L180 96H162L137 42V100Z" fill="#7CB8E4"/><rect x="242" y="78" width="22" height="22" rx="5" fill="#FF3D5E"/></g></svg></div>
+  <div><h1>Bronymec Intelligence</h1><p class="sub">Una app, una base, un cerebro</p></div>
+  <form class="caja" id="f-pin" hidden autocomplete="off">
+    <input id="pin" type="password" inputmode="text" autocomplete="current-password" aria-label="PIN de Bronymec" placeholder="PIN">
+    <button class="prim" type="submit">Desbloquear</button>
+    <p class="nota" id="nota">Solo la primera vez en este aparato</p>
+  </form>
+  <div class="caja" id="entrar" hidden>
+    <button class="prim" type="button" id="abrir">Entrar</button>
+    <button class="sec" type="button" id="olvidar">Olvidar en este aparato</button>
+  </div>
+</main>
+<script>
+"use strict";
+const SOBRE = {"v":1,"it":310000,"s":"cIHixw4xuQ5Z2QDpj0MSQA==","iv":"JDOIqOwDarGeozEg","c":"iBbxstngPFFldcRAM//VgKIprHDxFz4wTy85P4098ulklFfQ9Oks0bWiCsGT+asVHFYmHb6W/HcQdRsPVxyxX74="};
+const K = "bm-lanzador-v1";
+const $ = (id) => document.getElementById(id);
+const de64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+async function abrirSobre(pin) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pin), "PBKDF2", false, ["deriveKey"]);
+  const k = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: de64(SOBRE.s), iterations: SOBRE.it, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  const u = new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: de64(SOBRE.iv) }, k, de64(SOBRE.c)));
+  if (!/^https:\/\/claude\.ai\/artifact\/[A-Za-z0-9]+$/.test(u)) throw new Error("enlace raro");
+  return u;
+}
+function ir(u) { location.assign(u); }
+function listo(u) {
+  $("f-pin").hidden = true; $("entrar").hidden = false;
+  $("abrir").onclick = () => ir(u);
+  // Un toque: al abrir el icono entra solo; al volver atrás se queda aquí (no se repite en la misma visita)
+  if (!sessionStorage.getItem(K)) { sessionStorage.setItem(K, "1"); setTimeout(() => ir(u), 350); }
+}
+$("olvidar").onclick = () => { localStorage.removeItem(K); location.reload(); };
+$("f-pin").onsubmit = async (e) => {
+  e.preventDefault(); const n = $("nota"); n.className = "nota"; n.textContent = "Comprobando…";
+  try { const u = await abrirSobre($("pin").value); localStorage.setItem(K, u); listo(u); }
+  catch (_) { n.className = "nota mal"; n.textContent = "PIN incorrecto"; $("pin").select(); }
+};
+const guardado = localStorage.getItem(K);
+if (guardado && /^https:\/\/claude\.ai\/artifact\//.test(guardado)) listo(guardado); else { $("f-pin").hidden = false; $("pin").focus(); }
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script></body></html>
