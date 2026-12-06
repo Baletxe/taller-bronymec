@@ -76,7 +76,7 @@ input:focus{border-color:var(--p)}
 </main>
 <script>
 "use strict";
-const SOBRE = {"v":1,"it":310000,"s":"15mYMPesHMdW/I5eJsrcsg==","iv":"O7zTynIzFXSAdbok","c":"rJVbkduuPOEPuMR9xxOSleynUZAUgbBns2veBiRicTn3ToTqJq9zLErxcjL4mudc+vUHVAFqGRXpmf5DZmFon/Q="};
+const SOBRE = {"v":1,"it":310000,"s":"IqVjmMCnmCdWKQo22NzPGw==","iv":"c5EU32uciuo0AaXd","c":"XkWOx4vo/OPPVRJx7sBWbwhrXKf7C9ghSWPs29VlYmOUeKwrGKZ5g9faHM45XZZr3p1C/7NinBw2VK2PmWgklUQ="};
 const K = "bm-lanzador-v1";
 const $ = (id) => document.getElementById(id);
 const de64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
@@ -133,8 +133,15 @@ function guardado() { const g = localStorage.getItem(K); return g && /^https:\/\
 function seguir() { const g = guardado(); if (g) listo(g); else vista("f-pin"); }
 addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); aviso = e; if (!$("v-instalar").hidden) vista("v-instalar"); });
 addEventListener("appinstalled", () => { aviso = null; vista("v-hecho"); });
-$("instalar").onclick = async () => { if (!aviso) return; const e = aviso; aviso = null; e.prompt();
-  const r = await e.userChoice.catch(() => ({})); vista(r && r.outcome === "accepted" ? "v-hecho" : "v-instalar"); };
+// 06/12/2026 (Jon en Brave: «no hace nada»): si el navegador no saca su ventana de instalar (falla o no contesta en 4 s),
+// el botón no se queda mudo: pasa a la guía de 2 pasos con un aviso.
+function sinUnToque() { aviso = null; vista("v-instalar"); $("sub").textContent = "Tu navegador no deja hacerlo con un toque: son estos 2 pasos"; }
+$("instalar").onclick = async () => {
+  if (!aviso) return sinUnToque();
+  const e = aviso; aviso = null; let r = null;
+  try { e.prompt(); r = await Promise.race([e.userChoice, new Promise((ok) => setTimeout(() => ok(null), 4000))]); } catch (_) { r = null; }
+  if (r && r.outcome === "accepted") vista("v-hecho"); else sinUnToque();
+};
 $("sin-instalar").onclick = seguir;
 $("olvidar").onclick = () => { localStorage.removeItem(K); sessionStorage.removeItem(K); location.reload(); };
 $("f-pin").onsubmit = async (e) => {
