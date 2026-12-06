@@ -76,7 +76,7 @@ input:focus{border-color:var(--p)}
 </main>
 <script>
 "use strict";
-const SOBRE = {"v":1,"it":310000,"s":"IqVjmMCnmCdWKQo22NzPGw==","iv":"c5EU32uciuo0AaXd","c":"XkWOx4vo/OPPVRJx7sBWbwhrXKf7C9ghSWPs29VlYmOUeKwrGKZ5g9faHM45XZZr3p1C/7NinBw2VK2PmWgklUQ="};
+const SOBRE = {"v":1,"it":310000,"s":"E8kEnh/3uF3aEKViG4KkAA==","iv":"O3YlbMOFE0jctkpA","c":"eqbp+xQd70eJemP3YRsxAKnO/ozfyIgLkEZkcd4Pj6nBH+3WotxGlbrzjjL3JkwHQQhPtj1RurIpPaqyksLnSwU="};
 const K = "bm-lanzador-v1";
 const $ = (id) => document.getElementById(id);
 const de64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
@@ -124,7 +124,13 @@ function vista(v) {
   if (v === "f-pin") { $("ceja").textContent = "Primera vez en este aparato"; setTimeout(() => $("pin").focus(), 50); }
   if (v === "entrar") $("ceja").textContent = "App de Bronymec";
 }
-function ir(u) { location.assign(u); }
+// 06/12/2026 (Jon: el icono le abría Brave y le pedía iniciar sesión): en Android se abre la APP de Claude
+// (com.anthropic.claude, donde ya está su sesión); si no la tiene, el propio Android cae al enlace normal.
+const ANDROID = /Android/.test(navigator.userAgent);
+function destino(u) {
+  return ANDROID ? "intent://" + u.slice("https://".length) + "#Intent;scheme=https;package=com.anthropic.claude;S.browser_fallback_url=" + encodeURIComponent(u) + ";end" : u;
+}
+function ir(u) { const d = destino(u); document.documentElement.dataset.ir = d; location.assign(d); }
 function listo(u) {
   vista("entrar"); $("abrir").onclick = () => ir(u);
   if (instalada() && !sessionStorage.getItem(K)) { sessionStorage.setItem(K, "1"); setTimeout(() => ir(u), 350); }
